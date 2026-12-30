@@ -303,6 +303,7 @@ footer {
 /* ================= RESPONSIVE ================= */
 
 @media (max-width: 960px) {
+    .nav-links { gap: 14px; margin-right: 4px; }
     main > section { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 56px 0; }
     h2 { position: static; font-size: 28px; }
     .hero-inner { grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; }
@@ -331,8 +332,10 @@ footer {
     .portrait { order: -1; width: 184px; }
 
     .pub { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .skills, .contact { grid-template-columns: minmax(0, 1fr); }
+    .skills, .contact, .edu { grid-template-columns: minmax(0, 1fr); }
     .contact { gap: 20px; }
+    .rows { gap: 28px; }
+    .years { grid-column: 1; grid-row: auto; margin-top: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
