@@ -23,20 +23,6 @@
     --accent-text: #0d131f;
 }
 
-/* Keep in step with the dark block above */
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --bg: #0d131f;
-        --raised: #151d2c;
-        --line: #29344a;
-        --text: #e9eef6;
-        --muted: #a3b0c5;
-        --accent: #8dbbe8;
-        --accent-text: #0d131f;
-    }
-}
-
 /* ================= BASE ================= */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -113,28 +99,13 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 :root[data-theme="dark"] .sun { display: block; }
 :root[data-theme="dark"] .moon { display: none; }
 
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .sun { display: block; }
-    :root:not([data-theme="light"]) .moon { display: none; }
-}
-
 .nav-toggle { display: none; }
 
 /* ================= HERO ================= */
 
-.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-
-#spinField {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 50%, #000 74%);
-    mask-image: linear-gradient(90deg, transparent 50%, #000 74%);
-}
+.hero { border-bottom: 1px solid var(--line); }
 
 .hero-inner {
-    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: 64px;
@@ -154,7 +125,7 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 .role { margin-top: 24px; font-size: 20px; line-height: 1.45; }
 .topics { margin-top: 12px; max-width: 34em; color: var(--muted); }
 
-.portrait { width: 320px; aspect-ratio: 1; object-fit: cover; border-radius: 16px; border: 6px solid var(--bg); }
+.portrait { width: 320px; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
@@ -322,11 +293,6 @@ footer {
     h2 { position: static; font-size: 28px; }
     .hero-inner { grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; }
     .portrait { width: 240px; }
-
-    #spinField {
-        -webkit-mask-image: linear-gradient(90deg, transparent 60%, #000 78%);
-        mask-image: linear-gradient(90deg, transparent 60%, #000 78%);
-    }
 }
 
 @media (max-width: 760px) {
@@ -349,12 +315,6 @@ footer {
 
     .hero-inner { grid-template-columns: minmax(0, 1fr); padding-top: 40px; padding-bottom: 48px; }
     .portrait { order: -1; width: 184px; }
-
-    #spinField {
-        height: 264px;
-        -webkit-mask-image: linear-gradient(#000 60%, transparent);
-        mask-image: linear-gradient(#000 60%, transparent);
-    }
 
     .pub { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .skills, .contact { grid-template-columns: minmax(0, 1fr); }
