@@ -37,6 +37,23 @@
         document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
     }
 
+    // ---- Publications: extended or list view (the switch is hidden without this) ----
+    var pubList = document.getElementById('pubList');
+    var viewSwitch = document.getElementById('viewSwitch');
+
+    viewSwitch.hidden = false;
+    viewSwitch.addEventListener('click', function (e) {
+        var button = e.target.closest('button');
+        if (!button) return;
+        pubList.classList.toggle('compact', button.dataset.view === 'list');
+        viewSwitch.querySelectorAll('button').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === button));
+        });
+        // The page length changes, so go back to the top of the section if it is out of view
+        var section = document.getElementById('publications');
+        if (section.getBoundingClientRect().top < 0) section.scrollIntoView();
+    });
+
     // ---- Enlarge figures (without this, the links open the image itself) ----
     var lightbox = document.getElementById('lightbox');
     var lightboxImg = document.getElementById('lightboxImg');
