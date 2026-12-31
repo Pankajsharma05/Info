@@ -286,6 +286,8 @@ a.row:hover h3 { color: var(--accent); }
 .has-logo { grid-template-columns: 76px minmax(0, 1fr) auto; }
 .has-logo p { grid-column: 2; }
 .has-logo .years { grid-column: 3; }
+.has-logo .years, .place { text-align: right; }
+.place { grid-column: 3; grid-row: 2; margin-top: 6px; color: var(--muted); }
 .edu-logo { grid-row: 1 / span 2; width: 76px; height: 76px; object-fit: contain; }
 /* The emblems have dark lettering, so the dark theme puts a light disc behind them */
 :root[data-theme="dark"] .edu-logo { padding: 3px; background: #e9eef6; border-radius: 50%; }
@@ -363,7 +365,9 @@ footer {
     .skills, .contact, .edu { grid-template-columns: minmax(0, 1fr); }
     .has-logo { grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; }
     .has-logo > :not(.edu-logo) { grid-column: 2; }
-    .edu-logo { grid-row: 1 / span 3; width: 64px; height: 64px; }
+    .has-logo > .place { grid-row: auto; margin-top: 0; }
+    .has-logo > .years, .has-logo > .place { text-align: left; }
+    .edu-logo { grid-row: 1 / span 4; width: 64px; height: 64px; }
     .contact { gap: 20px; }
     .rows { gap: 28px; }
     .years { grid-column: 1; grid-row: auto; margin-top: 4px; }
@@ -372,3 +376,15 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 }
+
+/* ================= PAGE FRAME ================= */
+
+:root { --frame: #4169e1; }
+:root[data-theme="dark"] { --frame: #27408b; }
+
+html { background: var(--frame); }
+body { margin: 56px 4%; }
+.site-nav { border-top: 0; }
+
+@media (max-width: 1100px) { body { margin: 24px; } }
+@media (max-width: 760px) { body { margin: 6px; } .wrap { padding-left: 18px; padding-right: 18px; } .hero-actions { gap: 8px; } .hero-actions .btn { padding: 0 15px; } }
