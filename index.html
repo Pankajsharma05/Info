@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
-    <link rel="stylesheet" href="styles.css?v=12">
+    <link rel="stylesheet" href="styles.css?v=13">
     <script>
         try {
             var saved = localStorage.getItem('theme');
@@ -27,6 +27,7 @@
     <div class="wrap nav-inner">
         <a class="brand" href="#top">Pankaj Sharma</a>
         <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
             <li><a href="#summary">Research</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#projects">Projects</a></li>
@@ -68,18 +69,28 @@
 
 <main class="wrap" id="main">
 
+    <section id="about">
+        <h2>About</h2>
+        <div class="lead">
+            <p>
+                I am a PhD researcher in theoretical condensed matter physics at the Indian Institute of Technology
+                Roorkee. Before that, I completed my MSc in Physics at the Indian Institute of Technology Gandhinagar.
+            </p>
+        </div>
+    </section>
+
     <section id="summary">
         <h2>Research</h2>
         <div class="lead">
             <p>
-                Research focuses on <strong>topological superconductivity</strong> and hybrid quantum systems where
-                superconductivity, magnetism, and topology interplay. Work is based on the
+                My research focuses on <strong>topological superconductivity</strong> and hybrid quantum systems where
+                superconductivity, magnetism, and topology interplay. I use the
                 <strong>Bogoliubov&ndash;de Gennes formalism</strong> and numerical simulations to investigate
                 Majorana bound states, Josephson transport, and spin textures in quantum materials.
             </p>
             <p>
-                Recent studies explore altermagnet&ndash;superconductor heterostructures and
-                skyrmion-induced transport phenomena.
+                Recent studies explore altermagnet&ndash;superconductor heterostructures and the
+                skyrmion-induced diode effect in Josephson junctions.
             </p>
         </div>
     </section>
@@ -264,12 +275,14 @@
                 <img class="edu-logo" src="logos/iit-roorkee.svg" width="64" height="64" alt="IIT Roorkee logo">
                 <h3>PhD in Condensed Matter Physics</h3>
                 <p>Indian Institute of Technology Roorkee</p>
+                <span class="place">Roorkee, India</span>
                 <span class="years">July 2022 &ndash; Present</span>
             </div>
             <div class="row edu has-logo">
                 <img class="edu-logo" src="logos/iit-gandhinagar.svg" width="64" height="64" alt="IIT Gandhinagar logo">
                 <h3>MSc in Physics</h3>
                 <p>Indian Institute of Technology Gandhinagar</p>
+                <span class="place">Gandhinagar, India</span>
                 <span class="years">July 2020 &ndash; May 2022</span>
             </div>
         </div>
@@ -305,6 +318,7 @@
     <section id="contact">
         <h2>Contact</h2>
         <dl class="contact">
+            <div><dt>Address</dt><dd>Department of Physics, Indian Institute of Technology Roorkee &ndash; 247667, India</dd></div>
             <div><dt>Institutional email</dt><dd><a href="mailto:pankaj@ph.iitr.ac.in">pankaj@ph.iitr.ac.in</a></dd></div>
             <div><dt>Personal email</dt><dd><a href="mailto:pankajsharma6810@gmail.com">pankajsharma6810@gmail.com</a></dd></div>
             <div><dt>Phone</dt><dd><a href="tel:+918708252080">+91-870-825-2080</a></dd></div>
@@ -328,6 +342,6 @@
     <img id="lightboxImg" alt="">
 </dialog>
 
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>
