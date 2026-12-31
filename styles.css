@@ -255,6 +255,23 @@ h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
 .conf { padding-top: 40px; border-top: 1px solid var(--line); }
 .conf .pub-note { margin-top: 4px; }
 
+.pub-head { position: sticky; top: 104px; align-self: start; display: grid; justify-items: start; gap: 16px; }
+.pub-head h2 { position: static; }
+.view-switch { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); }
+.view-switch[hidden] { display: none; }
+.view-switch button { padding: 8px 16px; border: 0; border-radius: 7px; background: none; color: var(--muted); font: inherit; font-size: 15px; font-weight: 550; cursor: pointer; }
+.view-switch button:hover { color: var(--text); }
+.view-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+
+/* List view: the same entries without figures and abstracts */
+.compact { gap: 0; }
+.compact .pub, .compact .conf { display: block; padding: 18px 0; border-top: 1px solid var(--line); }
+.compact .pub-fig, .compact .abstract { display: none; }
+.compact h3 { font-size: 18px; max-width: none; }
+.compact .pub-venue { margin-bottom: 4px; font-size: 15px; }
+.compact .pub-authors { margin-top: 4px; font-size: 16px; }
+.compact .pub-links { margin-top: 6px; font-size: 16px; }
+
 /* ================= PROJECTS, EDUCATION ================= */
 
 .rows { display: grid; gap: 40px; }
@@ -309,6 +326,7 @@ footer {
     .nav-links { gap: 14px; margin-right: 4px; }
     main > section { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 56px 0; }
     h2 { position: static; font-size: 28px; }
+    .pub-head { position: static; }
     .hero-inner { grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; }
     .portrait { width: 240px; }
 }
