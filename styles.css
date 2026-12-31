@@ -282,6 +282,10 @@ a.row:hover h3 { color: var(--accent); }
 
 .edu { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
 .edu p { grid-column: 1; }
+.has-logo { grid-template-columns: 76px minmax(0, 1fr) auto; }
+.has-logo p { grid-column: 2; }
+.has-logo .years { grid-column: 3; }
+.edu-logo { grid-row: 1 / span 2; width: 76px; height: 76px; padding: 6px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
 .years { grid-column: 2; grid-row: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* ================= SKILLS, CONTACT ================= */
@@ -354,6 +358,9 @@ footer {
 
     .pub { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .skills, .contact, .edu { grid-template-columns: minmax(0, 1fr); }
+    .has-logo { grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; }
+    .has-logo > :not(.edu-logo) { grid-column: 2; }
+    .edu-logo { grid-row: 1 / span 3; width: 64px; height: 64px; }
     .contact { gap: 20px; }
     .rows { gap: 28px; }
     .years { grid-column: 1; grid-row: auto; margin-top: 4px; }
