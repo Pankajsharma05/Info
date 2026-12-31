@@ -7,7 +7,7 @@
     --line: #d9dfe8;
     --text: #111a2b;
     --muted: #4d5a6e;
-    --accent: #27598c;      /* superconductor blue, from the figures */
+    --accent: #2b50bd;      /* royal blue, a shade deeper than the frame so text stays readable */
     --accent-text: #ffffff;
     --font: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
 }
@@ -103,7 +103,19 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 
 /* ================= HERO ================= */
 
-.hero { background: color-mix(in srgb, var(--accent) 9%, var(--bg)); border-bottom: 1px solid var(--line); }
+/* The picture is dark blue in both themes, so the text on it is always white */
+.hero {
+    position: relative;
+    --text: #ffffff;
+    --muted: #dbe4ff;
+    --accent: #ffffff;
+    color: var(--text);
+    background: linear-gradient(90deg, transparent 4.5%, rgba(14, 26, 82, 0.78) 8.5%, rgba(14, 26, 82, 0.8) 47%, transparent 58%), url("figures/header-ldos.webp") center bottom / 100% 105% #0e1c54;
+}
+.hero .btn { background: rgba(14, 26, 82, 0.55); border-color: rgba(255, 255, 255, 0.55); }
+.hero .btn-primary { color: #1b2f86; background: #ffffff; border-color: #ffffff; }
+.hero-credit { position: absolute; right: 12px; bottom: 6px; font-size: 12px; color: #dbe4ff; }
+.hero-credit a { color: inherit; }
 
 .hero-inner {
     display: grid;
@@ -125,7 +137,7 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 .role { margin-top: 14px; font-size: 18px; line-height: 1.45; }
 .topics { margin-top: 6px; max-width: 34em; font-size: 16px; color: var(--muted); }
 
-.portrait { width: 208px; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.portrait { width: 208px; aspect-ratio: 1; object-fit: cover; border: 4px solid #ffffff; border-radius: 50%; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 
@@ -165,23 +177,28 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 
 /* ================= SECTIONS ================= */
 
+/* The sections run the full width so that every other one can carry the tint */
+main.wrap { max-width: none; padding: 0; }
+
 main > section {
+    --side: max(24px, calc((100% - 1080px) / 2));
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
     gap: 48px;
-    padding: 72px 0;
+    padding: 64px var(--side);
 }
 
-main > section:first-child { padding-top: 48px; }
-main > section + section { border-top: 1px solid var(--line); }
+main > section:nth-child(even) { --line: color-mix(in srgb, var(--accent) 24%, var(--bg)); background: var(--tint); }
+main > section:first-child { padding-top: 48px; padding-bottom: 48px; }
 
 h2 {
     position: sticky;
     top: 96px;
     align-self: start;
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 650;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+    color: var(--accent);
 }
 
 h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
@@ -275,11 +292,18 @@ h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
 
 /* ================= PROJECTS, EDUCATION ================= */
 
-.rows { display: grid; gap: 40px; }
+.rows { display: grid; gap: 24px; }
+.rows > .edu + .edu { padding-top: 24px; border-top: 1px solid var(--line); }
 .row { display: block; color: inherit; text-decoration: none; }
 .row p { max-width: 40em; margin-top: 6px; color: var(--muted); }
 .row-link { display: inline-block; margin-top: 10px; font-weight: 550; color: var(--accent); text-decoration: underline; }
 a.row:hover h3 { color: var(--accent); }
+
+/* Projects sit side by side as cards */
+#projects .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+a.row { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; }
+a.row:hover { border-color: var(--accent); }
+a.row .row-link { margin-top: auto; padding-top: 14px; }
 
 .edu { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
 .edu p { grid-column: 1; }
@@ -295,9 +319,10 @@ a.row:hover h3 { color: var(--accent); }
 
 /* ================= SKILLS, CONTACT ================= */
 
-.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.skills dt { margin-bottom: 12px; font-weight: 650; }
-.skills dd { padding: 10px 0; line-height: 1.4; border-top: 1px solid var(--line); }
+.skills { display: grid; gap: 28px; }
+.skills > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.skills dt { width: 100%; font-weight: 650; }
+.skills dd { padding: 7px 14px; font-size: 16px; line-height: 1.4; background: var(--tint); border-radius: 8px; }
 
 .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
 .contact dt { font-size: 15px; color: var(--muted); }
@@ -333,8 +358,8 @@ footer {
 
 @media (max-width: 960px) {
     .nav-links { gap: 14px; margin-right: 4px; }
-    main > section { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 56px 0; }
-    h2 { position: static; font-size: 28px; }
+    main > section { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 48px var(--side); }
+    h2 { position: static; }
     .pub-head { position: static; }
     .hero-inner { grid-template-columns: minmax(0, 1fr) 176px; gap: 32px; }
     .portrait { width: 176px; }
@@ -360,16 +385,17 @@ footer {
 
     .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 28px; padding-bottom: 32px; }
     .portrait { order: -1; width: 128px; }
+    .hero { background: linear-gradient(rgba(14, 28, 84, 0) 130px, rgba(14, 28, 84, 0.86) 178px, #0e1c54 232px), url("figures/header-ldos-phone.webp") center top / 100% 232px no-repeat #0e1c54; }
 
     .pub { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .skills, .contact, .edu { grid-template-columns: minmax(0, 1fr); }
+    main > section { --side: 18px; }
+    #projects .rows, .contact, .edu { grid-template-columns: minmax(0, 1fr); }
     .has-logo { grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; }
     .has-logo > :not(.edu-logo) { grid-column: 2; }
     .has-logo > .place { grid-row: auto; margin-top: 0; }
     .has-logo > .years, .has-logo > .place { text-align: left; }
     .edu-logo { grid-row: 1 / span 4; width: 64px; height: 64px; }
     .contact { gap: 20px; }
-    .rows { gap: 28px; }
     .years { grid-column: 1; grid-row: auto; margin-top: 4px; }
 }
 
@@ -379,12 +405,13 @@ footer {
 
 /* ================= PAGE FRAME ================= */
 
-:root { --frame: #4169e1; }
-:root[data-theme="dark"] { --frame: #27408b; }
+:root { --frame: #4169e1; --tint: color-mix(in srgb, #4169e1 10%, var(--bg)); }
+:root[data-theme="dark"] { --frame: #27408b; --tint: color-mix(in srgb, #4169e1 16%, var(--bg)); }
 
 html { background: var(--frame); }
 body { margin: 56px 4%; }
 .site-nav { border-top: 0; }
 
 @media (max-width: 1100px) { body { margin: 24px; } }
+@media (min-width: 761px) and (max-width: 1200px) { .hero { background-image: linear-gradient(90deg, rgba(14, 26, 82, 0.3), rgba(14, 26, 82, 0.8) 5%, rgba(14, 26, 82, 0.8) 68%, transparent 84%), url("figures/header-ldos.webp"); background-position: center, center top; background-size: auto, 100% 115%; } }
 @media (max-width: 760px) { body { margin: 6px; } .wrap { padding-left: 18px; padding-right: 18px; } .hero-actions { gap: 8px; } .hero-actions .btn { padding: 0 15px; } }
