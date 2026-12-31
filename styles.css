@@ -286,7 +286,9 @@ a.row:hover h3 { color: var(--accent); }
 .has-logo { grid-template-columns: 76px minmax(0, 1fr) auto; }
 .has-logo p { grid-column: 2; }
 .has-logo .years { grid-column: 3; }
-.edu-logo { grid-row: 1 / span 2; width: 76px; height: 76px; padding: 6px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.edu-logo { grid-row: 1 / span 2; width: 76px; height: 76px; object-fit: contain; }
+/* The emblems have dark lettering, so the dark theme puts a light disc behind them */
+:root[data-theme="dark"] .edu-logo { padding: 3px; background: #e9eef6; border-radius: 50%; }
 .years { grid-column: 2; grid-row: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* ================= SKILLS, CONTACT ================= */
